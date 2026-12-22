@@ -1,0 +1,81 @@
+/* Shared look of the public pages; colours follow Palette in Game/Ui/UiKit.cs. No external fonts or scripts. */
+:root {
+  color-scheme: light;
+  --wood: #603e24;
+  --wood-dark: #38230f;
+  --rim: #f0be50;
+  --gold: #f6c343;
+  --parchment: #fbf0d6;
+  --ink: #422814;
+  --teal: #1f6b62;
+  --grass: #5ca43e;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding-bottom: 48px;
+  background: var(--grass);
+  color: var(--ink);
+  font: 17px/1.6 ui-rounded, "SF Pro Rounded", Nunito, "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+header {
+  height: clamp(250px, 34vw, 380px);
+  padding: 20px 16px 0;
+  background: #5fb4dc url(farm.svg) center bottom / cover;
+  text-align: center;
+}
+header img { width: min(330px, 74vw); height: auto; }
+nav, main { width: min(820px, 100% - 24px); margin-inline: auto; }
+nav {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  margin-top: -40px;
+  padding: 10px 10px 14px;
+  background: var(--wood);
+  border: 3px solid var(--rim);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+}
+nav a {
+  flex: 1;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: var(--wood-dark);
+  color: #fff4de;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+nav a span { display: block; font-size: 13px; font-weight: 500; }
+nav a:hover { background: #4b2f18; }
+nav a[aria-current] { background: var(--gold); color: var(--ink); }
+main {
+  padding: clamp(20px, 5vw, 44px);
+  background: var(--parchment);
+  border: 3px solid var(--rim);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 10px 0 #3f7d2a;
+}
+h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.1; }
+h2 { margin: 1.7em 0 .4em; font-size: 22px; line-height: 1.25; }
+h2[id=tr] { padding-top: 1.1em; border-top: 3px dashed #d6aa60; }
+p, ul { margin: 0 0 1em; }
+ul { padding-left: 1.3em; }
+li { margin-bottom: .4em; }
+li::marker { color: #c9791c; }
+main a { color: var(--teal); font-weight: 600; }
+.meta { margin-top: .5em; color: #6d4a2c; }
+.jump { float: right; margin: 6px 0 8px 16px; font-size: 15px; }
+.contact { margin: 2em 0 0; padding: 14px 18px; background: #f0deb6; border-radius: 14px; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@media (max-width: 480px) {
+  nav a { font-size: 15px; }
+  .jump { float: none; display: inline-block; margin: 0 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
